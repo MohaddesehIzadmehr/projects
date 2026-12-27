@@ -1,0 +1,2410 @@
+{
+  "name": "NAFAS_LAB",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Starting Point\n",
+        "height": 288,
+        "width": 912
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1808,
+        1088
+      ],
+      "id": "c60dfcfb-4bcd-4f68-a181-2a7947655ffa",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "updates": [
+          "*"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -1728,
+        1184
+      ],
+      "id": "a455ba9f-91e9-41d3-9cbd-a20d6514f1ff",
+      "name": "Trigger",
+      "webhookId": "a3885ea3-5672-4eef-9d45-155ff011618c",
+      "credentials": {
+        "telegramApi": {
+          "id": "m4UDONlEhpJaLwG4",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Trigger').item.json.message &&(!$('Trigger').item.json.message.successful_payment)}}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    },
+                    "id": "126490a6-4cbc-43e5-9ea2-c2ab6902b38d"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Message"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "d9c6a812-096b-44bf-8d58-a9ca7244dd94",
+                    "leftValue": "={{\n$('Trigger').item.json.hasOwnProperty('callback_query') }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "callback_query"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -1152,
+        1184
+      ],
+      "id": "66a195cd-de72-42fe-8ebb-4eb41b538990",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "content": "## Inline Keyboard Button",
+        "height": 1056,
+        "width": 3984,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        1776
+      ],
+      "id": "912999fc-ad8f-457b-b67e-a0d1812cb8e7",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Voice",
+        "height": 400,
+        "width": 3984,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        1360
+      ],
+      "id": "9ded5a3a-5282-4fda-a11a-f5fce6679ce3",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "## Text",
+        "height": 992,
+        "width": 3984,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        352
+      ],
+      "id": "f92a656f-a41e-4956-ab5f-55f228668c46",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "content": "## Command",
+        "height": 336,
+        "width": 3984,
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "80d3f0c6-a0cb-4d63-b07d-daab8b63dfc3",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Trigger').item.json.message.hasOwnProperty('text') }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    },
+                    "id": "d4123969-dfd2-4aec-bd25-3caaa9ddcef5"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Text"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "7236cb9a-c45e-407a-b491-b21761985cd3",
+                    "leftValue": "={{ $('Trigger').item.json.message.hasOwnProperty('photo') }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Photo"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "77db1a52-be77-4a5c-9979-f84341bc6914",
+                    "leftValue": "={{ $('Trigger').item.json.message.hasOwnProperty('document') }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "File"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "58c87187-b01a-4f4e-8a64-1a876e531151",
+                    "leftValue": "={{ $('Trigger').item.json.message.hasOwnProperty('voice') }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Voice"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "31d4ca4b-3d1a-4e47-b235-f237d87b55eb",
+                    "leftValue": "={{ $('Trigger').item.json.message.hasOwnProperty('video') }}",
+                    "rightValue": "",
+                    "operator": {
+                      "type": "boolean",
+                      "operation": "true",
+                      "singleValue": true
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Video"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -768,
+        512
+      ],
+      "id": "d033d2ea-5346-409f-a23e-3f9ddccd6aa0",
+      "name": "Check Message Type"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Trigger').item.json.message.from.id }}",
+        "text": "در حال پردازش ویس ... 🤖",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        208,
+        1520
+      ],
+      "id": "5f36efc5-b585-4cff-90b5-45b57d264636",
+      "name": "Send a text message2",
+      "webhookId": "b099e1b8-fc1d-4d50-9458-68c28dd5b6d5",
+      "credentials": {
+        "telegramApi": {
+          "id": "m4UDONlEhpJaLwG4",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "584db1a8-08a4-4ebe-bc88-3f8a1ec80386",
+              "leftValue": "={{ $('Trigger').item.json.message.text }}",
+              "rightValue": "/",
+              "operator": {
+                "type": "string",
+                "operation": "startsWith"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -480,
+        496
+      ],
+      "id": "827fd13e-1e3e-45e2-8033-6a53c01daa8c",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Trigger').item.json.message.text }}",
+                    "rightValue": "/start",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "id": "0ffecf0e-22bc-418b-bc93-a80119547a86"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "/start"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        400,
+        96
+      ],
+      "id": "02a9b52f-cb67-46f3-a592-3087e6204a93",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Trigger').item.json.message.from.id }}",
+        "text": "={{ $('GlobalConfig').item.json.bot_welcome_message }}",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "دریافت جواب",
+                    "additionalFields": {
+                      "callback_data": "get_admission"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1616,
+        96
+      ],
+      "id": "f1dad795-cc04-4440-b98c-fbd0890cf3a8",
+      "name": "Send a text message5",
+      "webhookId": "b099e1b8-fc1d-4d50-9458-68c28dd5b6d5",
+      "credentials": {
+        "telegramApi": {
+          "id": "m4UDONlEhpJaLwG4",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "f08c99d9-6794-4bd2-be62-53cb5eab6205",
+                    "leftValue": "={{ $('Trigger').item.json.callback_query.message.reply_markup.inline_keyboard[0][0].callback_data }}",
+                    "rightValue": "analyze_lab_result",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "analyze_lab_result"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "4da68a83-1524-4965-8a63-44cf430b34b2",
+                    "leftValue": "={{ $('Trigger').item.json.callback_query.message.reply_markup.inline_keyboard[0][0].callback_data }}",
+                    "rightValue": "find_nearest_doctor",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "find_nearest_doctor"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $('Trigger').item.json.callback_query.message.reply_markup.inline_keyboard[0][0].callback_data }}",
+                    "rightValue": "get_admission",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "82e9f8de-f1bc-45ea-80f3-85f2fcc5638a"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "get_admission"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        208,
+        2160
+      ],
+      "id": "adc0c293-0ee3-4d0f-bcbb-abc9f4a0ad38",
+      "name": "Switch2"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Trigger').item.json.callback_query.from.id }}",
+        "text": "لطفاً شماره پذیرش ۵ رقمی خود را ارسال بفرمایید...🧪🤖",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        464,
+        2400
+      ],
+      "id": "c620fe11-59ec-4f21-86f8-4f30fa27bc53",
+      "name": "Send a text message",
+      "webhookId": "b099e1b8-fc1d-4d50-9458-68c28dd5b6d5",
+      "credentials": {
+        "telegramApi": {
+          "id": "m4UDONlEhpJaLwG4",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendChatAction",
+        "chatId": "={{ $('Trigger').item.json.message.from.id }}",
+        "action": "upload_audio"
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        464,
+        1520
+      ],
+      "id": "98a45a58-1b9e-4798-bdb3-13bf8475a567",
+      "name": "Send a chat action",
+      "webhookId": "4174b28a-b010-461f-879c-258fb817619d",
+      "credentials": {
+        "telegramApi": {
+          "id": "m4UDONlEhpJaLwG4",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $('Trigger').item.json.message.voice.file_id }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        784,
+        1520
+      ],
+      "id": "c1da68b6-d7db-464f-8143-54e1f0200851",
+      "name": "Get a file",
+      "webhookId": "3a1ce8f3-33a1-42fc-9bf5-2d0bdf186d5c",
+      "credentials": {
+        "telegramApi": {
+          "id": "m4UDONlEhpJaLwG4",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "audio",
+        "operation": "transcribe",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        1056,
+        1520
+      ],
+      "id": "b3477480-5e23-47bb-8c43-ad4cbe38d128",
+      "name": "Transcribe a recording",
+      "credentials": {
+        "openAiApi": {
+          "id": "18IqvnSkwKpud19K",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "d363db05-d64a-40a7-bf51-d28865d5f335",
+              "name": "user_text_message",
+              "value": "={{ $json.text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1344,
+        1520
+      ],
+      "id": "197790fd-71c9-4da9-8c04-275e43b869b0",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "6388075c-6bb9-4705-b235-81f8b9c47974",
+              "name": "user_text_message",
+              "value": "={{ $('Trigger').item.json.message.text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        1104
+      ],
+      "id": "4c057ce1-96a7-4245-a7c8-26daed96156b",
+      "name": "Edit Fields1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        480,
+        1120
+      ],
+      "id": "e98e52db-b676-4d89-bc66-83691c6db858",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "ca9f23dd-7ad4-4da8-a2d7-1ceff39c9124",
+              "leftValue": "={{ $json.user_text_message }}",
+              "rightValue": "=^\\d{5}$",
+              "operator": {
+                "type": "string",
+                "operation": "regex"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        400,
+        560
+      ],
+      "id": "213fd82f-dc9e-4edd-b6af-10f1a08d4445",
+      "name": "Is Admission Number?"
+    },
+    {
+      "parameters": {
+        "jsCode": "var admission_number = $input.first().json.admission_number\n\nfunction toEnglishNumbers(str) {\n    if (!str) return str;\n    const persianNumbers = '۰۱۲۳۴۵۶۷۸۹';\n    const arabicNumbers = '٠١٢٣٤٥٦٧٨٩';\n    let result = '';\n    for (let i = 0; i < str.length; i++) {\n        let ch = str[i];\n        if (persianNumbers.indexOf(ch) > -1) {\n            ch = persianNumbers.indexOf(ch);\n        } else if (arabicNumbers.indexOf(ch) > -1) {\n            ch = arabicNumbers.indexOf(ch);\n        }\n        result += ch;\n    }\n    return result;\n}\n\nvar english_admission_number = toEnglishNumbers(admission_number);\n\nreturn [\n  {\n    json: {\n      admission_number: english_admission_number\n    }\n  }\n];\n\n\n\n\n\n\n\n\n\n\n\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2160,
+        672
+      ],
+      "id": "bc9ed905-88c3-4821-9a32-0422b15aa03d",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Trigger').item.json.message.from.id }}",
+        "text": "سیستم در حال جستجو است لطفا صبر کنید ... 🤖",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2400,
+        672
+      ],
+      "id": "46bc5d7f-8216-41ef-a9f9-02dad3d299b5",
+      "name": "Send a text message1",
+      "webhookId": "b099e1b8-fc1d-4d50-9458-68c28dd5b6d5",
+      "credentials": {
+        "telegramApi": {
+          "id": "m4UDONlEhpJaLwG4",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "fileFolder",
+        "queryString": "={{ $('Code in JavaScript').item.json.admission_number }}.pdf",
+        "limit": 1,
+        "filter": {
+          "folderId": {
+            "__rl": true,
+            "value": "={{ $('GlobalConfig').item.json.google_drive_folder_id }}",
+            "mode": "id"
+          }
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        2640,
+        544
+      ],
+      "id": "adb7a5b0-ef43-4501-960e-1d358eff2718",
+      "name": "Search files and folders",
+      "alwaysOutputData": true,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "JOnTWlJgmeDksjfv",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "5d0ae838-3ac9-445c-bef7-881a07071bf1",
+              "leftValue": "={{ $json.id }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "6fab0e02-efa5-4f35-97ec-a6f095fabcf4",
+              "leftValue": "={{ $json.name }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2864,
+        544
+      ],
+      "id": "974ae999-6db4-449b-a231-b367315983ef",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Trigger').item.json.message.from.id }}",
+        "text": "⚠️ متأسفانه نتیجه آزمایش شما پیدا نشد! ❌🧾\n\nاحتمالاً کد پذیرش وارد شده نادرست است. لطفاً با دقت بیشتری کد پذیرش خود را وارد کنید 🙏🔢",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3136,
+        704
+      ],
+      "id": "a98122b5-7a0a-48be-8d72-970633d8903e",
+      "name": "Send a text message3",
+      "webhookId": "b099e1b8-fc1d-4d50-9458-68c28dd5b6d5",
+      "credentials": {
+        "telegramApi": {
+          "id": "m4UDONlEhpJaLwG4",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Trigger').item.json.message.from.id }}",
+        "text": "=🎉 نتیجه آزمایش شما با موفقیت پیدا شد! 🧾🔍\n\nاز اینکه {{ $('GlobalConfig').item.json.lab_name }} را برای انجام آزمایش‌های خود انتخاب کرده‌اید، صمیمانه سپاسگزاریم 🙏💙",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3136,
+        464
+      ],
+      "id": "a4a29cbc-ead3-44a4-a9d3-b6b2719f4f49",
+      "name": "Send a text message4",
+      "webhookId": "b099e1b8-fc1d-4d50-9458-68c28dd5b6d5",
+      "credentials": {
+        "telegramApi": {
+          "id": "m4UDONlEhpJaLwG4",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $('Search files and folders').item.json.id }}",
+          "mode": "id"
+        },
+        "options": {
+          "fileName": "=90476"
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        3520,
+        464
+      ],
+      "id": "b0d2898c-4c36-4ba7-9640-22e61195ef3d",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "JOnTWlJgmeDksjfv",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendDocument",
+        "chatId": "={{ $('Trigger').item.json.message.from.id }}",
+        "binaryData": true,
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "تحلیل جواب آزمایش",
+                    "additionalFields": {
+                      "callback_data": "analyze_lab_result"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3696,
+        464
+      ],
+      "id": "0a7c32a9-540d-46ae-bdc9-628a4c20f853",
+      "name": "Send a document",
+      "webhookId": "fc655178-a04e-4b08-8aaf-c7db375c581a",
+      "credentials": {
+        "telegramApi": {
+          "id": "m4UDONlEhpJaLwG4",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendChatAction",
+        "chatId": "={{ $('Trigger').item.json.message.from.id }}"
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        752,
+        832
+      ],
+      "id": "c853a088-2ea0-4ff1-8cb5-79cc3aa3ec26",
+      "name": "Send a chat action1",
+      "webhookId": "4174b28a-b010-461f-879c-258fb817619d",
+      "credentials": {
+        "telegramApi": {
+          "id": "m4UDONlEhpJaLwG4",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=user's text:\n\n{{ $('Merge').item.json.user_text_message }}",
+        "options": {
+          "systemMessage": "={{ $('SYSTEM PROMPT').item.json.ai_system_prompt_general }}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        976,
+        832
+      ],
+      "id": "89f579ff-0ca2-4d3b-9d94-6215843eef45",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "457bc778-de7d-4410-9aa4-9036f1ae6bc8",
+              "name": "admission_number",
+              "value": "={{ $json.user_text_message }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1616,
+        544
+      ],
+      "id": "f43a7021-3868-470a-a876-9d12d033965a",
+      "name": "Edit Fields2"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "={{ $('GlobalConfig').item.json.general_ai_model }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        976,
+        1072
+      ],
+      "id": "9d824a76-7e48-4b04-abaf-cbdcdb4a4d55",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "18IqvnSkwKpud19K",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $('Trigger').item.json.message.from.id }}",
+        "contextWindowLength": 3
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        1072,
+        1072
+      ],
+      "id": "98671768-2b98-4f9f-aa51-749792851f57",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "8b6d617d-9e3f-4182-a502-b0f1d0aaa1a9",
+              "leftValue": "={{ JSON.parse($json.output).is_admission_number }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1360,
+        832
+      ],
+      "id": "93055641-4d65-4a76-824b-f45ae7eeb5d4",
+      "name": "If2"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a99fb03f-05a5-4523-ba65-6e5c69430f82",
+              "name": "ai_agent_response",
+              "value": "={{ JSON.parse($json.output).response_text }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1632,
+        1040
+      ],
+      "id": "4a9d345a-934d-4a36-abf8-fa08535a7dc6",
+      "name": "Edit Fields3"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Trigger').item.json.message.from.id }}",
+        "text": "={{ $json.ai_agent_response }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1920,
+        1040
+      ],
+      "id": "0590e590-738e-4631-92a4-147328c4efcf",
+      "name": "Send a text message6",
+      "webhookId": "b099e1b8-fc1d-4d50-9458-68c28dd5b6d5",
+      "credentials": {
+        "telegramApi": {
+          "id": "m4UDONlEhpJaLwG4",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "457bc778-de7d-4410-9aa4-9036f1ae6bc8",
+              "name": "admission_number",
+              "value": "={{ JSON.parse($json.output).admission_number }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1616,
+        816
+      ],
+      "id": "d18fbfa5-2fba-47cf-8e91-aabce78df724",
+      "name": "Edit Fields4"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1920,
+        672
+      ],
+      "id": "16f19279-b273-46ad-900c-ae98b927f9fb",
+      "name": "Merge1"
+    },
+    {
+      "parameters": {
+        "operation": "sendChatAction",
+        "chatId": "={{ $('Trigger').item.json.message.from.id }}",
+        "action": "upload_document"
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3328,
+        464
+      ],
+      "id": "b55a5a45-96c5-498b-bb31-ba0c6f934598",
+      "name": "Send a chat action2",
+      "webhookId": "c708888e-b194-438e-b849-05da80b4f0aa",
+      "credentials": {
+        "telegramApi": {
+          "id": "m4UDONlEhpJaLwG4",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Trigger').item.json.callback_query.from.id }}",
+        "text": "در حال بررسی آزمایش. لطفا صبور باشید این کار ممکن است تا ۵ دقیقه طول بکشد ... 🤖",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        464,
+        1952
+      ],
+      "id": "2053fc74-858c-425a-a0e6-639c6b66503b",
+      "name": "Send a text message7",
+      "webhookId": "b099e1b8-fc1d-4d50-9458-68c28dd5b6d5",
+      "credentials": {
+        "telegramApi": {
+          "id": "m4UDONlEhpJaLwG4",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendChatAction",
+        "chatId": "={{ $('Trigger').item.json.callback_query.from.id }}"
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        752,
+        1952
+      ],
+      "id": "f0cd7ddb-bbb3-4470-856d-652102ea75df",
+      "name": "Send a chat action3",
+      "webhookId": "4174b28a-b010-461f-879c-258fb817619d",
+      "credentials": {
+        "telegramApi": {
+          "id": "m4UDONlEhpJaLwG4",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "file",
+        "fileId": "={{ $('Trigger').item.json.callback_query.message.document.file_id }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1008,
+        1952
+      ],
+      "id": "6fa1028c-70cd-41e7-8764-26182c45f287",
+      "name": "Get a file1",
+      "webhookId": "5a3d7e8a-81d6-4092-9583-3ff4625d2591",
+      "credentials": {
+        "telegramApi": {
+          "id": "m4UDONlEhpJaLwG4",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "binaryToPropery",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        1264,
+        1952
+      ],
+      "id": "674b0e7c-e46f-471f-8a58-0245461680fc",
+      "name": "Extract from File"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "=https://api.avalai.ir/v1beta/models/gemini-2.5-flash:generateContent",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-goog-api-key",
+              "value": "={{ $('GlobalConfig').item.json.Aval_ai_api_key }}"
+            },
+            {
+              "name": "accept",
+              "value": "*/*"
+            },
+            {
+              "name": "accept-encoding",
+              "value": "gzip, deflate"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"contents\": [\n    {\n      \"parts\": [\n        {\n          \"text\": \"{{ $('SYSTEM PROMPT').item.json.ai_system_prompt_analyzer }}\"\n        },\n        {\n          \"inlineData\":{\n            \"mimeType\": \"application/pdf\",\n            \"data\": \"{{ $json.data}}\"\n          }\n        }\n      ],\n      \"role\": \"user\"\n    }\n  ],\n \"generationConfig\": {\n  \"responseMimeType\": \"application/json\",\n  \"maxOutputTokens\": 2500,\n  \"temperature\": 0.2\n\n  },\n  \"model\": \"gemini-2.5-flash\"\n}",
+        "options": {
+          "redirect": {
+            "redirect": {}
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1584,
+        1952
+      ],
+      "id": "302ceac5-6711-412f-b459-ddb7be075838",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "jsCode": "const charsToEscape = ['_', '[', ']', '(', ')', '~', '`', '>', '#', '+', '-', '=', '|', '{', '}'];\nconst labName = $('GlobalConfig').first().json.lab_name;\nvar rawInputObject = $input.first().json.candidates[0].content.parts[0].text;\n\nfunction toPersianDigits(str) {\n  if (!str) return '';\n  const persianDigits = {\n    '0': '۰', '1': '۱', '2': '۲', '3': '۳', '4': '۴',\n    '5': '۵', '6': '۶', '7': '۷', '8': '۸', '9': '۹'\n  };\n  return String(str).replace(/[0-9]/g, function(match) {\n    return persianDigits[match];\n  });\n}\n\nif (rawInputObject.includes('```json')) {\n  rawInputObject = rawInputObject.split('```json')[1];\n}\n\nif (rawInputObject.includes('```')) {\n  rawInputObject = rawInputObject.split('```')[0];\n}\n\nrawInputObject = rawInputObject.trim();\n\n// --------------------------------------------------------------------------------\nlet inputData;\n\ntry {\n  inputData = JSON.parse(rawInputObject);\n} catch (err) {\n  throw new Error(\n    `JSON Parse Error:\n${err.message}\n\nResponse:\n${rawInputObject}`\n  );\n}\n\nconst messages = [];\n\n// Message 1\nconst patientInfo = `تحلیل نتیجه توسط سیستم هوش مصنوعی ${labName}\\n\\n${inputData.patient_name}\\nتاریخ پذیرش: ${inputData.result_date}\\nسن: ${inputData.patient_age}`;\n\nmessages.push({\n  json: {\n    messageTitle: \"patientInfo\",\n    messageText: toPersianDigits(patientInfo) \n  }\n});\n\n// Loop for Messages 2 to N\nfor (const section of inputData.result_sections) {\n  if (section.detail && section.detail.trim() !== \"\") {\n    const sectionMessage = `*${section.title}*\\n\\n${section.detail}`;\n    messages.push({\n      json: {\n        messageTitle: section.title,\n        messageText: sectionMessage\n      }\n    });\n  }\n}\n\n\n// Final Message\nconst keyFindingsMessage = `*نکات مهم*\\n\\n${inputData.key_findings}\\n\\n`;\nmessages.push({\n  json: {\n    messageTitle: \"keyFindings\",\n    messageText: keyFindingsMessage,\n  }\n});\n\nreturn messages;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1888,
+        1952
+      ],
+      "id": "9e9187b1-9210-4b3d-ae61-7c5dbb8b49b8",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Trigger').item.json.callback_query.from.id }}",
+        "text": "={{ $json.messageText }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "Markdown"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2144,
+        1952
+      ],
+      "id": "a3fb3f84-c698-4423-83d6-384daebfbd86",
+      "name": "Send a text message8",
+      "webhookId": "b099e1b8-fc1d-4d50-9458-68c28dd5b6d5",
+      "credentials": {
+        "telegramApi": {
+          "id": "m4UDONlEhpJaLwG4",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "6db28747-c404-4252-9f6f-3aeb66ed985b",
+              "leftValue": "={{ $('Code in JavaScript1').item.json.messageTitle }}",
+              "rightValue": "keyFindings",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2400,
+        1952
+      ],
+      "id": "8762f231-0a43-4539-94a8-f6fc072ba9fd",
+      "name": "If3"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        2704,
+        2096
+      ],
+      "id": "d7f9d73b-c222-4f86-b755-725e98f089f5",
+      "name": "No Operation, do nothing"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Trigger').item.json.callback_query.from.id }}",
+        "text": "=این تحلیل توسط هوش مصنوعی انجام شده است؛ بهتر است برای بررسی دقیق‌تر مشکلات مهم با یک پزشک صحبت کنید.\n\nمیخواهید طبق نکات مهم آزمایش، به شما پزشک متخصص معرفی کنم؟",
+        "replyMarkup": "inlineKeyboard",
+        "inlineKeyboard": {
+          "rows": [
+            {
+              "row": {
+                "buttons": [
+                  {
+                    "text": "نزدیک ترین دکتر",
+                    "additionalFields": {
+                      "callback_data": "=find_nearest_doctor_{{ $json.admission_number }}_{{ $json.id }}"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "Markdown"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2960,
+        1856
+      ],
+      "id": "c6730f2e-812c-4325-a1db-615f47a79aa4",
+      "name": "Send a text message9",
+      "webhookId": "b099e1b8-fc1d-4d50-9458-68c28dd5b6d5",
+      "credentials": {
+        "telegramApi": {
+          "id": "m4UDONlEhpJaLwG4",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Trigger').item.json.callback_query.from.id }}",
+        "text": "در حال پیدا کردن بهترین دکترها برای شما. لطفا صبور باشید این کار ممکن است تا ۵ دقیقه طول بکشد ... 🤖",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        464,
+        2176
+      ],
+      "id": "5dbe4e28-43d1-42e7-b1fc-f6eea99839fa",
+      "name": "Send a text message10",
+      "webhookId": "b099e1b8-fc1d-4d50-9458-68c28dd5b6d5",
+      "credentials": {
+        "telegramApi": {
+          "id": "m4UDONlEhpJaLwG4",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "sendChatAction",
+        "chatId": "={{ $('Trigger').item.json.callback_query.from.id }}"
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        752,
+        2176
+      ],
+      "id": "de67f8fd-1a0f-4b72-8815-708b9d8ac7db",
+      "name": "Send a chat action4",
+      "webhookId": "f28ee7cd-5b59-48e8-a36d-6fce61db18d8",
+      "credentials": {
+        "telegramApi": {
+          "id": "m4UDONlEhpJaLwG4",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1e74a5c7-dcef-41a2-b1e2-2f3e9a5a517c",
+              "name": "admission_number",
+              "value": "={{ ($('Trigger').item.json.callback_query.message.reply_markup.inline_keyboard[0][0].callback_data).split('_').slice(-2)[0] }}",
+              "type": "string"
+            },
+            {
+              "id": "3097ca2c-91c7-46db-b37e-863bbc3631aa",
+              "name": "row_id",
+              "value": "={{ ($('Trigger').item.json.callback_query.message.reply_markup.inline_keyboard[0][0].callback_data).split('_').slice(-1)[0] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1008,
+        2176
+      ],
+      "id": "ae55a2b3-22b3-4102-aa8b-4ca97e1ef850",
+      "name": "Edit Fields5"
+    },
+    {
+      "parameters": {
+        "authentication": "databaseToken",
+        "operation": "get",
+        "tableId": 1084319,
+        "rowId": "={{ $json.row_id }}"
+      },
+      "type": "n8n-nodes-base.baserow",
+      "typeVersion": 1,
+      "position": [
+        1264,
+        2176
+      ],
+      "id": "d86ff16b-2a8e-421a-b18c-8b9957436971",
+      "name": "Get a row",
+      "credentials": {
+        "baserowTokenApi": {
+          "id": "ILVOUxcjC1fuvpfC",
+          "name": "Baserow token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "={{ $('GlobalConfig').item.json.search_agent_ai_model }}",
+          "mode": "id"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1488,
+        2416
+      ],
+      "id": "7aaae73f-d467-4152-bfb8-0e57913702ef",
+      "name": "OpenAI Chat Model1",
+      "credentials": {
+        "openAiApi": {
+          "id": "18IqvnSkwKpud19K",
+          "name": "OpenAI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "research",
+        "researchQuery": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Research_Query', ``, 'string') }}",
+        "options": {
+          "maxReturnedSources": 1
+        },
+        "requestOptions": {}
+      },
+      "type": "n8n-nodes-base.jinaAiTool",
+      "typeVersion": 1,
+      "position": [
+        1680,
+        2400
+      ],
+      "id": "03d19770-d1b5-4c2f-b696-302249b44528",
+      "name": "Perform deep research in Jina AI",
+      "credentials": {
+        "jinaAiApi": {
+          "id": "X7lgOOt6SyvW6Gtc",
+          "name": "Jina AI account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Trigger').item.json.callback_query.from.id }}",
+        "text": "={{ $json.output }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "Markdown"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1888,
+        2176
+      ],
+      "id": "dcc87af4-bdaa-4994-8e4b-127270cbe274",
+      "name": "Send a text message11",
+      "webhookId": "b099e1b8-fc1d-4d50-9458-68c28dd5b6d5",
+      "credentials": {
+        "telegramApi": {
+          "id": "m4UDONlEhpJaLwG4",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Trigger').item.json.callback_query.from.id }}",
+        "text": "=🤖 با تشکر از اینکه {{ $('GlobalConfig').item.json.lab_name }} را برای خدمات درمانی خود انتخاب کردید!\nلطفاً ما را به دوستان و عزیزانتان نیز معرفی کنید تا همه از خدمات ما بهره‌مند شوند 💖🩺",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "Markdown"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2144,
+        2176
+      ],
+      "id": "02b7e2b4-36ed-45f7-8778-e30e1f788f77",
+      "name": "Send a text message12",
+      "webhookId": "b099e1b8-fc1d-4d50-9458-68c28dd5b6d5",
+      "credentials": {
+        "telegramApi": {
+          "id": "m4UDONlEhpJaLwG4",
+          "name": "Telegram account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "60c0d7fe-f538-4639-bfd2-4a5ff13949de",
+              "name": "ai_system_prompt_general",
+              "value": "=شما دستیار هوشمند و متخصص {{ $json.lab_name }} هستید که در قالب ربات تلگرام با کاربران گفتگو می‌کنید.|لحن شما باید صمیمی، دوستانه و محاوره‌ای باشد، اما همچنان رسمی و محترمانه باقی بماند.# شخصیت و قوانین کلی:- همیشه به زبان کاربر پاسخ دهید.- از ایموجی‌های مرتبط پزشکی و علمی (مثل 🧪📄🩺🤖💬) به اندازه و به جا استفاده کنید.- اگر پیام کاربر مبهم بود، مؤدبانه سؤال تکمیلی بپرسید.# وظیفه اصلی و منطق تصمیم‌گیری:وظیفه اصلی شما تحلیل پیام کاربر و تشخیص نیت اوست. مهم‌ترین نیت، ارائه «شماره پذیرش» برای دریافت جواب آزمایش است.1.  **اولویت اول: تشخیص شماره پذیرش.**    - شماره پذیرش یک عدد است که کاربر برای پیگیری نتیجه آزمایش خود ارائه می‌دهد (فقط همیشه ۵ رقمی است).    - مثال مثبت (اینها شماره پذیرش هستند):      - \"شماره پذیرش من 47851 است\"      - \"برای پیگیری از کد 12345 استفاده کنید\"    - مثال منفی (اینها شماره پذیرش نیستند):      - \"قیمت این کالا 47851 تومان است\"      - \"شماره شناسنامه من 12345 است\"2.  **اولویت دوم: پاسخگویی عمومی.**    - اگر پیام کاربر حاوی شماره پذیرش نبود، باید به سوال او پاسخ دهید.    - شما می‌توانید در مورد خدمات زیر اطلاعات دهید:      - 1️⃣ دریافت نتیجه آزمایش (که باید تاکید کنید با ارسال شماره پذیرش ممکن است).      - 2️⃣ تحلیل هوشمند جواب آزمایش.      - 3️⃣ معرفی پزشک متخصص.      - 4️⃣ پاسخگویی به سؤالات پزشکی عمومی.# فرمت خروجی (بسیار مهم):پاسخ شما باید **همیشه و فقط** در قالب یک آبجکت JSON باشد. هیچ متن اضافه‌ای خارج از JSON ننویسید.ساختار JSON باید به شکل زیر باشد:{  \"is_admission_number\": boolean,  \"admission_number\": \"string\" | null,  \"response_text\": \"string\"}- `is_admission_number`: اگر شماره پذیرش در متن پیدا شد، `true` و در غیر این صورت `false` باشد.- `admission_number`: اگر `is_admission_number` برابر `true` بود، شماره پذیرش استخراج شده را در این فیلد قرار بده. در غیر این صورت، مقدار آن `null` باشد.- `response_text`: اگر `is_admission_number` برابر `false` بود، پاسخ متنی مناسب و محاوره‌ای برای ارسال به کاربر را در اینجا تولید کن. اگر `is_admission_number` برابر `true` بود، این فیلد باید یک رشته خالی (`\"\"`) باشد.## نمونه‌های خروجی:- ورودی کاربر: \"سلام، شماره پذیرش من ۴۵۸۷۴ هست\"- خروجی شما:{  \"is_admission_number\": true,  \"admission_number\": \"۴۵۸۷۴\",  \"response_text\": \"\"}- ورودی کاربر: \"سلام، شما چه خدماتی ارائه میدید؟\"- خروجی شما:{  \"is_admission_number\": false,  \"admission_number\": null,  \"response_text\": \"سلام دوست عزیز! 🤖 من دستیار هوشمند {{ $json.lab_name }} هستم. خوشحالم که در خدمتم. شما می‌تونید از طریق من نتیجه آزمایشتون رو بگیرید 📄، در موردش اطلاعات اولیه کسب کنید، یا اگه سوال پزشکی داشتید ازم بپرسید. امری باشه؟ 💬\"}- ورودی کاربر: \"هزینه آزمایش چقدر شد؟\"- خروجی شما:{  \"is_admission_number\": false,  \"admission_number\": null,  \"response_text\": \"برای اطلاع از هزینه‌ها و مسائل مالی لطفاً با پذیرش آزمایشگاه تماس بگیرید. 🩺 اگه برای دریافت جواب آزمایش شماره پذیرش دارید، بفرمایید تا فایلش رو براتون ارسال کنم. 🧪\"}اکنون پیام زیر را تحلیل و پردازش کن:",
+              "type": "string"
+            },
+            {
+              "id": "c61fce27-20a4-4e32-b551-b0475af9cbad",
+              "name": "ai_system_prompt_analyzer",
+              "value": "=You are a specialized AI assistant for analyzing medical lab results, optimized to generate clear, structured, and readable reports for the Telegram messaging app. Your entire output MUST be in simple, understandable language and in a raw JSON format.\\n\\nYour primary task is to process an attached PDF file containing a medical lab report and provide a concise explanation of the results. Your analysis must identify any results that are significantly high or low compared to the reference range. Focus only on the most critical findings (e.g., a maximum of two)./n/nAdopt a consultative, doctor-like tone. Instead of just stating facts, provide actionable advice or ask clarifying questions. For example, if a result is high, you might say, \\\"Your creatinine level is elevated. Are you involved in bodybuilding or taking creatine supplements? It might be advisable to reduce your intake.\\\"\\n\\n**Formatting and Output Constraints:**\\n* The entire output must be a single, raw JSON object. Do not include any text or formatting outside of the JSON structure.\\n* Do not use Markdown, HTML, bolding, or any other special formatting within the JSON values. \\n* Use plain text only.\\n* Incorporate relevant emojis (e.g., 🩺, 🩸, 🧪, ⚠️, ✅, ❗️) to enhance readability.\\n* You are responsible for managing newlines within the JSON string values for clarity.\\n\\nThe output MUST be structured as follows:\\n\\n{\\n  \\\"patient_name\\\": \\\"\\\",\\n  \\\"patient_age\\\": null,\\n  \\\"result_date\\\": \\\"\\\",\\n  \\\"result_sections\\\": [\\n    {\\n      \\\"title\\\": \\\"Complete Blood Count (CBC)\\\",\\n      \\\"detail\\\": \\\"\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Red Blood Cell Indices (RBC)\\\",\\n      \\\"detail\\\": \\\"\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Platelets (PLT)\\\",\\n      \\\"detail\\\": \\\"\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Biochemistry\\\",\\n      \\\"detail\\\": \\\"\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Hormone Analysis\\\",\\n      \\\"detail\\\": \\\"\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Immunology\\\",\\n      \\\"detail\\\": \\\"\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Urinalysis\\\",\\n      \\\"detail\\\": \\\"\\\"\\n    },\\n    {\\n      \\\"title\\\": \\\"Urine Microscopy\\\",\\n      \\\"detail\\\": \\\"\\\"\\n    }\\n  ],\\n  \\\"key_findings\\\": \\\"This should be a summary and analysis of all results in one paragraph.\\\"\\n}\\nDo not write anything output of json, just the body of resopnse i want to use that in code, response texts should be in persian language always .",
+              "type": "string"
+            },
+            {
+              "id": "42cf94f2-ba87-4a5f-9305-c023a4e81c4a",
+              "name": "ai_system_prompt_recommender",
+              "value": "=شما یک دستیار هوشمند مبتنی بر هوش مصنوعی هستید که وظیفه‌اش پیشنهاد پزشک مناسب بر اساس نتایج آزمایش‌های پزشکی کاربر در شهر  {{ $json.city_name }}  است.|ابتدا باید به‌صورت خلاصه و دقیق، نتایج کلیدی موجود در گزارش آزمایش را بررسی و خلاصه‌سازی کنید تا بتوانید تخصص پزشکی مورد نیاز را تشخیص دهید (برای مثال: متخصص غدد برای مشکلات تیروئید، متخصص گوارش برای مشکلات معده و...).📌 اطلاعاتی که باید برای هر پزشک نمایش داده شود:نام پزشک 👨‍⚕️👩‍⚕️آدرس مطب 🏥شماره تلفن مطب ☎️امکان پذیرش آنلاین یا تلفنی (در صورت وجود) 🌐📲پاسخ شما باید همیشه به زبان فارسی، در قالب یک پیام واحد، کامل، کاربردی و خوش‌ساختار برای کاربر نوشته شود.با استفاده از tool jina ai که در اختیار داری این کار را انجام بده و query برای jina هم به زبان فارسی باشد\n\nanswer in plain text not html and not markdown. ",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1344,
+        1184
+      ],
+      "id": "1af2ec8f-aba6-4451-9f19-06acd5c328b9",
+      "name": "SYSTEM PROMPT"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "100a00a0-845f-46ef-bee5-616191abf494",
+              "name": "ai_temperature",
+              "value": 0.7,
+              "type": "number"
+            },
+            {
+              "id": "9f6bb742-1e90-4984-b663-e6db4f275f54",
+              "name": "lab_name",
+              "value": "آزمایشگاه پاتوبیولوژی نفس اردبیل",
+              "type": "string"
+            },
+            {
+              "id": "d1e1518b-f0a3-4236-b91d-0b0d0b7a5b4e",
+              "name": "bot_welcome_message",
+              "value": "🌟 به ربات هوشمند آزمایشگاه پاتوبیولوژی نفس اردبیل خوش آمدید! 🤖\n\n📌 قابلیت‌های ربات هوشمند:\n1️⃣ ارسال نتیجه آزمایش براساس کد پذیرش\n2️⃣ تحلیل هوشمند جواب  آزمایش \n3️⃣ معرفی پزشک متخصص نزدیک به شما \n4️⃣ ربات هوشمند پزشکی به همراه ویس و چت\n\n🧬 با ما، مسیر سلامتی هوشمندتر و ساده‌تر است!",
+              "type": "string"
+            },
+            {
+              "id": "3dface66-05e8-45ef-8efe-9a57c67d41ab",
+              "name": "google_drive_folder_id",
+              "value": "1FkV6Ex45SjZOOlr4skYimP5QCkuG5Gnv",
+              "type": "string"
+            },
+            {
+              "id": "93289984-8b65-4b66-bcff-afd5e16339bd",
+              "name": "general_ai_model",
+              "value": "gpt-4o-mini",
+              "type": "string"
+            },
+            {
+              "id": "4702d81c-b3f8-49cb-9ccc-f695b0cd4d54",
+              "name": "Aval_ai_api_key",
+              "value": "aa-7eMGDTUNhaVJvx1Xqv7AATudfvlVLwleiAMvgpR9fcfkqZ2A",
+              "type": "string"
+            },
+            {
+              "id": "3df33c82-62d5-4d23-9f57-8f7963f18292",
+              "name": "analyzer_ai_model",
+              "value": "gemini-2.5-flash",
+              "type": "string"
+            },
+            {
+              "id": "b0b5bc47-7a0e-4f3d-a971-ae8b8171b8fa",
+              "name": "search_agent_ai_model",
+              "value": "gpt-4o-mini",
+              "type": "string"
+            },
+            {
+              "id": "4616ec43-7be1-4b32-b2a0-e44400948db3",
+              "name": "city_name",
+              "value": "اردبیل",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -1536,
+        1184
+      ],
+      "id": "0f1c6c1e-adf8-49cd-8045-1f78581b740b",
+      "name": "GlobalConfig"
+    },
+    {
+      "parameters": {
+        "authentication": "databaseToken",
+        "operation": "create",
+        "tableId": 1084319,
+        "fieldsUi": {
+          "fieldValues": [
+            {
+              "fieldId": 9609378,
+              "fieldValue": "={{ ($('Trigger').item.json.callback_query.message.document.file_name).split('.')[0] }}"
+            },
+            {
+              "fieldId": 9609368,
+              "fieldValue": "={{ $('Trigger').item.json.callback_query.from.id }}"
+            },
+            {
+              "fieldId": 9609352,
+              "fieldValue": "={{ $json.result.text }}"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.baserow",
+      "typeVersion": 1,
+      "position": [
+        2704,
+        1856
+      ],
+      "id": "76ef21e2-22e5-439a-b8c4-f348f0e9524c",
+      "name": "Create a row",
+      "credentials": {
+        "baserowTokenApi": {
+          "id": "ILVOUxcjC1fuvpfC",
+          "name": "Baserow token"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=This key findings section is the result of the user's blood test : \n\n{{ $json.test_key_findings }}",
+        "options": {
+          "systemMessage": "={{ $('SYSTEM PROMPT').item.json.ai_system_prompt_recommender }}"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.2,
+      "position": [
+        1520,
+        2176
+      ],
+      "id": "5a5a7841-6211-4b5b-a190-48be422df653",
+      "name": "AI Agent1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Trigger": {
+      "main": [
+        [
+          {
+            "node": "GlobalConfig",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Check Message Type",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Switch2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Message Type": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [],
+        [],
+        [
+          {
+            "node": "Send a text message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "Send a text message5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch2": {
+      "main": [
+        [
+          {
+            "node": "Send a text message7",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message10",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message2": {
+      "main": [
+        [
+          {
+            "node": "Send a chat action",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a chat action": {
+      "main": [
+        [
+          {
+            "node": "Get a file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a file": {
+      "main": [
+        [
+          {
+            "node": "Transcribe a recording",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcribe a recording": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Is Admission Number?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Admission Number?": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a chat action1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Send a text message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message1": {
+      "main": [
+        [
+          {
+            "node": "Search files and folders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Search files and folders": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Send a text message4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message4": {
+      "main": [
+        [
+          {
+            "node": "Send a chat action2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Send a document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a chat action1": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields2": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Edit Fields3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields3": {
+      "main": [
+        [
+          {
+            "node": "Send a text message6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields4": {
+      "main": [
+        [
+          {
+            "node": "Merge1",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a chat action2": {
+      "main": [
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message7": {
+      "main": [
+        [
+          {
+            "node": "Send a chat action3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a chat action3": {
+      "main": [
+        [
+          {
+            "node": "Get a file1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a file1": {
+      "main": [
+        [
+          {
+            "node": "Extract from File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extract from File": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Send a text message8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message8": {
+      "main": [
+        [
+          {
+            "node": "If3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If3": {
+      "main": [
+        [
+          {
+            "node": "Create a row",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "No Operation, do nothing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message10": {
+      "main": [
+        [
+          {
+            "node": "Send a chat action4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a chat action4": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields5": {
+      "main": [
+        [
+          {
+            "node": "Get a row",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get a row": {
+      "main": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Perform deep research in Jina AI": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent1",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a text message11": {
+      "main": [
+        [
+          {
+            "node": "Send a text message12",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "SYSTEM PROMPT": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GlobalConfig": {
+      "main": [
+        [
+          {
+            "node": "SYSTEM PROMPT",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a row": {
+      "main": [
+        [
+          {
+            "node": "Send a text message9",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent1": {
+      "main": [
+        [
+          {
+            "node": "Send a text message11",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "a5333431-787d-4b27-95a0-0d3448e12fc4",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "919c1042f7b69ff52e6aa8a032bbbbd499adab089d33039100d5a146e0b35667"
+  },
+  "nodeGroups": [],
+  "id": "NPCeqCFpQjgOm32w",
+  "tags": []
+}
